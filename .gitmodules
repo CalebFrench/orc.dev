@@ -1,0 +1,12 @@
+[submodule "orc.man"]
+	path = orc.man
+	url = git@github.com:CalebFrench/orc.man.git
+[submodule "orc.ai"]
+	path = orc.ai
+	url = git@github.com:CalebFrench/orc.ai.git
+[submodule "tickets/orc.man"]
+	path = tickets/orc.man
+	url = git@github.com:CalebFrench/tickets-orc.man.git
+[submodule "tickets/orc.ai"]
+	path = tickets/orc.ai
+	url = git@github.com:CalebFrench/tickets-orc.ai.git
