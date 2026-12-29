@@ -52,3 +52,15 @@ name paths and hosts that belong to one machine, so they are not in git — but 
 undocumented either. `orc.ai/deploy/machine-config.example.yaml` is the file a new host copies to
 start, and `orc.man/deploy/container-config.yaml` the shape orc.man's own config takes inside its
 image. Neither is read where it sits; both are the thing you copy from.
+
+## Known issue: `.git` is not always a directory
+
+orc.ai builds two paths by joining `.git` onto a repository directory: the bind mount a run gets at
+`/repo.git`, and the lock `complete` takes on main. Both projects here are submodules, so that path
+is a 31-byte gitfile. `complete` therefore refuses to run (`not a directory`), and a container is
+handed a plain file where a git directory should be, so git inside a run does nothing: a reviewer
+cannot produce a diff against the branch, and the `commit` stage could not rebase at all. Coder and
+review still work, because reading files needs no git.
+
+This is the normal case under `orc.dev`, not an edge - every checkout here is a submodule. Until it
+is fixed, merges are done by hand and reviews judge the tree without `git diff`.
