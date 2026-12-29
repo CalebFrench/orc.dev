@@ -46,6 +46,9 @@ and pushing.
 
 ## Not here
 
-Machine configuration (`~/.config/orc.ai/config.yaml`: models, the judge, the container image, the
-cap on containers) and this host's deployment of orc.man. Those name paths and hosts that belong to
-one machine, and they are not in git yet.
+Machine configuration (`~/.config/orc.ai/config.yaml`: the router, the judge, the cap on containers,
+the mounts every container gets, and the three stages) and this host's deployment of orc.man. Those
+name paths and hosts that belong to one machine, so they are not in git — but they are not
+undocumented either. `orc.ai/deploy/machine-config.example.yaml` is the file a new host copies to
+start, and `orc.man/deploy/container-config.yaml` the shape orc.man's own config takes inside its
+image. Neither is read where it sits; both are the thing you copy from.
